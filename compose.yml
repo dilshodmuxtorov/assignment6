@@ -1,0 +1,21 @@
+services:
+  transcript-server:
+    build:
+      context: .
+      dockerfile: Dockerfile.server
+    container_name: transcript-server
+    ports:
+      - "4001:4001"
+    environment:
+      - PORT=4001
+
+  transcript-client:
+    build:
+      context: .
+      dockerfile: Dockerfile.client
+    container_name: transcript-client
+    depends_on:
+      transcript-server:
+        condition: service_healthy
+    environment:
+      - API_BASE_URL=http://transcript-server:4001

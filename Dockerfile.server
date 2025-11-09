@@ -1,0 +1,19 @@
+FROM node:20-bullseye-slim AS base
+
+WORKDIR /app
+
+COPY package*.json* ./
+RUN npm install
+
+COPY tsconfig.json ./
+COPY src ./src
+
+RUN npx tsc
+
+EXPOSE 4001
+ENV PORT=4001
+
+HEALTHCHECK --interval=5s --timeout=3s --start-period=10s --retries=5 \
+  CMD node -e "const http=require('http');const opt={hostname:'localhost',port:process.env.PORT||4001,path:'/transcripts',method:'GET'};const req=http.request(opt,res=>{process.exit(res.statusCode===200?0:1);});req.on('error',()=>process.exit(1));req.end();"
+
+CMD ["node", "dist/server/server.js"]

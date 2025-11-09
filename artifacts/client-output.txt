@@ -1,0 +1,8 @@
+Script 1 running
+Added student Aziza with ID 5
+Added student Jaxongir with ID 6
+Deleted student with ID 6
+Found 1 students named Aziza
+Added grade for student ID 5 in course CS360: Created
+Fetched grade for student ID 5 in course CS360: [object Object]
+Script 1 complete

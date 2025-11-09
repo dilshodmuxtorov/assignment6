@@ -1,0 +1,15 @@
+FROM node:20-bullseye-slim
+
+WORKDIR /app
+
+COPY package*.json* ./
+RUN npm install
+
+COPY tsconfig.json ./
+COPY src ./src
+
+RUN npx tsc
+
+ENV API_BASE_URL=http://localhost:4001
+
+CMD ["sh", "-c", "node dist/client/examples.js && tail -f /dev/null"]
